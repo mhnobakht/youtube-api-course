@@ -1,8 +1,7 @@
 <?php
 
-namespace Controllers;
-
-class MailController {
+class Mail
+{
 
     private static $to;
     private static $subject;
@@ -10,7 +9,8 @@ class MailController {
     private static $headers;
     private static $senderEmailAddress = 'academy01projectmail@gmail.com';
 
-    public static function send($to, $subject, $message) {
+    public static function send($to, $subject, $message)
+    {
 
         self::$to = $to;
         self::$subject = $subject;
@@ -20,9 +20,9 @@ class MailController {
         self::$headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
         self::$headers .= "From: " . self::$senderEmailAddress . "\r\n";
 
-        if(mail(self::$to, self::$subject, self::$message, self::$headers)) {
+        if (mail(self::$to, self::$subject, self::$message, self::$headers)) {
             return true;
-        }else{
+        } else {
             return false;
         }
 
