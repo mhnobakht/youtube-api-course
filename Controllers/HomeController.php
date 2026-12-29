@@ -2,16 +2,25 @@
 
 namespace Controllers;
 
-class HomeController {
+class HomeController
+{
 
 
-    public function home() {
-        $response = [
-            'status' => 'OK',
-            'message' => 'welcome home'
-        ];
+    public function index()
+    {
+        $data = Request()->all();
+        return Response()->json([
+            'status' => true,
+            'data' => $data,
+            'Password Hash' => PasswordHash('alex123456'),
+            'Password Verifie' => PasswordVerify('alex123456', '$2y$12$XRgt6vizi9XxLYpw0dhM5.7NcZ/4LzZ60nWMjeo2HVuwIJddtc8MG')
+        ]);
+    }
 
-        echo json_encode($response);
+    public function auth()
+    {
+        echo 'auth error';
+        return false;
     }
 
 }
